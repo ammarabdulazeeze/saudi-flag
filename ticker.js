@@ -1,6 +1,6 @@
 // الشريط المتحرك: غيّر العبارة من هنا
 (function () {
-  var TEXT = 'من عمل الأستاذة سارة';
+  var TEXT = 'يامال العز نرددها وجنودنا تجسدها';
   var css = '.tk{position:fixed;left:0;right:0;bottom:0;z-index:25;height:48px;overflow:hidden;direction:ltr;background:linear-gradient(90deg,#004d26,#006c35 50%,#004d26);border-top:2px solid #c9a54a;box-shadow:0 -4px 18px rgba(0,0,0,.3);padding-bottom:env(safe-area-inset-bottom)}' +
     '.tk-in{display:flex;width:max-content;height:48px;align-items:center;animation:tk 22s linear infinite}' +
     '.tk-in span{direction:rtl;white-space:nowrap;font:700 19px Tajawal,sans-serif;color:#fff;padding:0 28px}' +

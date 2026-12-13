@@ -1,6 +1,6 @@
-// المشهد المشترك: سارية + علم يرفرف + لوحة الرسالة
-// لتغيير العبارة: عدّل النص بين علامتي ` في MESSAGE فقط
-window.MESSAGE = `تطبيق الواقع المعزز`;
+// المشهد المشترك: سارية + علم يرفرف + شعار منقّط تحته
+// لتغيير الشعار: عدّل النص في LOGO
+window.LOGO = 'يامال العز';
 
 (function () {
   const THREE = AFRAME.THREE;
@@ -28,38 +28,68 @@ window.MESSAGE = `تطبيق الواقع المعزز`;
     x.beginPath(); x.arc(1262 * s, y - 3 * s, 22 * s, 0, 7); x.fill();
   }
 
-  function wrap(x, text, max) {
-    const out = [];
-    for (const para of text.split('\n')) {
-      let line = '';
-      for (const word of para.split(' ')) {
-        const t = line ? line + ' ' + word : word;
-        if (x.measureText(t).width > max && line) { out.push(line); line = word; } else line = t;
-      }
-      out.push(line);
-    }
-    return out;
-  }
-
   function rr(x, a, b, w, h, r) {
     x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
     x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
   }
 
-  function drawMessage(c) {
-    const W = 2048, pad = 90, fs = 150, lh = fs * 1.5;
-    let x = c.getContext('2d');
-    x.font = `700 ${fs}px Tajawal, sans-serif`;
-    const lines = wrap(x, MESSAGE, W - pad * 2);
-    c.width = W; c.height = Math.round(pad * 1.7 + lines.length * lh);
-    x = c.getContext('2d');
-    rr(x, 8, 8, W - 16, c.height - 16, 60);
-    x.fillStyle = 'rgba(2,40,26,.96)'; x.fill();
-    x.lineWidth = 6; x.strokeStyle = 'rgba(201,165,74,.9)'; x.stroke();
-    x.fillStyle = '#fff'; x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = `700 ${fs}px Tajawal, sans-serif`;
-    lines.forEach((l, i) => x.fillText(l, W / 2, pad * .85 + lh * (i + .5)));
-    return c.height / c.width;
+  // خط الشعار
+  const logoFont = new FontFace('Lalezar', 'url(lalezar.woff2)');
+  const fontReady = logoFont.load().then(f => { document.fonts.add(f); }).catch(() => {});
+
+  // يحسب مواقع النقاط اللي تكوّن الشعار
+  function logoDots(W, H) {
+    const m = document.createElement('canvas'); m.width = W; m.height = H;
+    const x = m.getContext('2d');
+    let fs = H * .78;
+    x.font = `${fs}px Lalezar, Tajawal, sans-serif`;
+    const tw = x.measureText(LOGO).width, maxW = W * .84;
+    if (tw > maxW) fs *= maxW / tw;
+    x.font = `${fs}px Lalezar, Tajawal, sans-serif`;
+    x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff';
+    x.fillText(LOGO, W / 2, H * .53);
+    const d = x.getImageData(0, 0, W, H).data, step = 13, dots = [];
+    for (let y = step / 2; y < H; y += step)
+      for (let xx = step / 2; xx < W; xx += step) {
+        const a = d[((y | 0) * W + (xx | 0)) * 4 + 3];
+        if (a > 110) dots.push({ x: xx, y, b: .55 + Math.random() * .45, p: Math.random() * 6.28, o: 1 - xx / W + Math.random() * .08 });
+      }
+    return dots;
+  }
+
+  function panelBg(x, W, H) {
+    x.clearRect(0, 0, W, H);
+    rr(x, 6, 6, W - 12, H - 12, 46);
+    const g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(4,58,34,1)'); g.addColorStop(1, 'rgba(1,26,15,1)');
+    x.fillStyle = g; x.fill();
+    x.save(); x.clip();
+    // خطوط مائلة خفيفة
+    x.strokeStyle = 'rgba(61,220,132,.07)'; x.lineWidth = 2;
+    for (let i = -H; i < W; i += 60) { x.beginPath(); x.moveTo(i, H); x.lineTo(i + H, 0); x.stroke(); }
+    x.restore();
+    rr(x, 6, 6, W - 12, H - 12, 46);
+    x.lineWidth = 5; x.strokeStyle = 'rgba(201,165,74,.95)'; x.stroke();
+  }
+
+  // يرسم الشعار نقطة نقطة، مع ظهور تدريجي ولمعان خفيف
+  function drawLogo(c, dots, t, reveal) {
+    const x = c.getContext('2d'), W = c.width, H = c.height;
+    panelBg(x, W, H);
+    const lit = [];
+    for (const d of dots) {
+      const on = Math.min(1, Math.max(0, (reveal * 1.25 - d.o) * 6));
+      if (on <= 0) continue;
+      lit.push([d, on * d.b * (.8 + .2 * Math.sin(t * 2.4 + d.p))]);
+    }
+    x.fillStyle = 'rgba(61,220,132,.16)';
+    for (const [d, v] of lit) { x.globalAlpha = v; x.beginPath(); x.arc(d.x, d.y, 10, 0, 6.29); x.fill(); }
+    for (const [d, v] of lit) {
+      x.globalAlpha = Math.min(1, v + .1);
+      x.fillStyle = v > .82 ? '#ffffff' : '#c9f5d9';
+      x.beginPath(); x.arc(d.x, d.y, 4.6, 0, 6.29); x.fill();
+    }
+    x.globalAlpha = 1;
   }
 
   AFRAME.registerComponent('saudi-flag', {
@@ -93,29 +123,27 @@ window.MESSAGE = `تطبيق الواقع المعزز`;
       flag.position.set(-.6 + this.W / 2 + .03, 2.5 - this.H / 2, -.2);
       root.add(flag);
 
-      // لوحة الرسالة
-      const mc = document.createElement('canvas');
-      const ratio = drawMessage(mc);
-      const mt = new THREE.CanvasTexture(mc); mt.anisotropy = 8; if ('colorSpace' in mt) mt.colorSpace = THREE.SRGBColorSpace;
-      const PW = 2.2;
-      this.panel = new THREE.Mesh(new THREE.PlaneGeometry(PW, PW * ratio), new THREE.MeshBasicMaterial({ map: mt, transparent: true }));
-      this.panel.position.set(.1, .2 + PW * ratio / 2, .45);
+      // لوحة الشعار
+      const lc = document.createElement('canvas'); lc.width = 1500; lc.height = 520;
+      this.lc = lc; this.dots = logoDots(lc.width, lc.height); this.reveal = 0; this.last = 0;
+      drawLogo(lc, this.dots, 0, 0);
+      const lt = new THREE.CanvasTexture(lc); lt.anisotropy = 8; if ('colorSpace' in lt) lt.colorSpace = THREE.SRGBColorSpace;
+      this.lt = lt;
+      const PW = 2.3, PH = PW * lc.height / lc.width;
+      this.panel = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: lt, transparent: true }));
+      this.panel.position.set(.1, .2 + PH / 2, .45);
       this.panel.rotation.x = -.12;
       root.add(this.panel);
-      this.mc = mc; this.mt = mt; this.PW = PW;
 
       // إعادة الرسم بعد تحميل الخطوط
-      Promise.all([document.fonts.load('700 100px Amiri'), document.fonts.load('700 60px Tajawal')]).then(() => {
+      Promise.all([document.fonts.load('700 100px Amiri'), fontReady]).then(() => {
         drawFlag(fc); front.needsUpdate = back.needsUpdate = true;
-        const r = drawMessage(mc); mt.needsUpdate = true;
-        this.panel.geometry.dispose();
-        this.panel.geometry = new THREE.PlaneGeometry(PW, PW * r);
-        this.panel.position.y = .2 + PW * r / 2;
+        this.dots = logoDots(lc.width, lc.height); this.reveal = 0;
       }).catch(() => {});
 
       this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.shown = 0;
-      this.el.addEventListener('reveal', () => { this.shown = 0; });
+      this.el.addEventListener('reveal', () => { this.shown = 0; this.reveal = 0; });
       if (!this.data.grow) this.shown = 1;
     },
     tick(time) {
@@ -131,6 +159,11 @@ window.MESSAGE = `تطبيق الواقع المعزز`;
         this.shown = Math.min(1, this.shown + .035);
         const e = 1 - Math.pow(1 - this.shown, 3);
         this.root.scale.setScalar(.001 + e);
+      }
+      if (time - this.last > 70) {
+        this.last = time;
+        if (this.reveal < 1) this.reveal = this.calm ? 1 : Math.min(1, this.reveal + .03);
+        drawLogo(this.lc, this.dots, t, this.reveal); this.lt.needsUpdate = true;
       }
       if (this.data.sway && !this.calm) this.root.rotation.y = Math.sin(t * .35) * .18;
     }
