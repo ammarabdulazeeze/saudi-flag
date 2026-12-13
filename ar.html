@@ -8,20 +8,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@500;700&display=swap">
 <style>
 html{background:#000}
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;overflow:hidden;margin:0}
 body{background:transparent}
-#hint{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;padding:14px 22px;border-radius:18px;background:rgba(2,40,26,.88);border:1px solid rgba(201,165,74,.7);font-size:17px;font-weight:700;width:max-content;max-width:92vw;transition:opacity .4s}
-#hint img{width:54px;height:54px;border-radius:6px;background:#fff;padding:3px;flex:none}
+a-scene{position:fixed!important;inset:0}
+#hint{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:18px;background:rgba(2,40,26,.9);border:1px solid rgba(201,165,74,.7);font-size:16px;font-weight:700;width:max-content;max-width:92vw;transition:opacity .4s}
+#hint img{width:72px;border-radius:6px;flex:none}
 #hint.off{opacity:0;pointer-events:none}
 #hint small{display:block;font-weight:500;font-size:14px;opacity:.85}
-#load{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 35%,#0b5a33,#02281a 70%);transition:opacity .5s}
+#load{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#0b5a33,#02281a 70%);transition:opacity .5s}
 #load.off{opacity:0;pointer-events:none}
 #load b{display:block;font-size:24px;margin-top:18px}
 .ring{width:56px;height:56px;margin:auto;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.mindar-ui-overlay{display:none!important}
+.a-enter-vr,.a-enter-ar,.a-enter-vr-button,.a-enter-ar-button,.a-orientation-modal{display:none!important}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/aframe@1.3.0/dist/aframe-v1.3.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.5/aframe/build/aframe-ar.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 <script src="flag.js"></script>
 </head>
 <body>
@@ -33,29 +36,35 @@ body{background:transparent}
   <button class="btn" id="hide" type="button">إخفاء الأزرار</button>
 </div>
 
-<div id="hint"><img src="hiro.png" alt=""><div>وجّهي الكاميرا على العلامة المطبوعة<small>من مسافة 30–60 سم وبإضاءة جيدة</small></div></div>
+<div id="hint" class="off"><img src="card.png" alt=""><div>وجّهي الكاميرا على البطاقة المطبوعة<small>حطيها على الطاولة، ومن مسافة 30–60 سم</small></div></div>
 
-<a-scene embedded vr-mode-ui="enabled:false" loading-screen="enabled:false"
-  renderer="antialias:true; alpha:true; logarithmicDepthBuffer:true"
-  arjs="sourceType:webcam; debugUIEnabled:false; detectionMode:mono; cameraParametersUrl:camera_para.dat; sourceWidth:1280; sourceHeight:960; displayWidth:1280; displayHeight:960">
-  <a-entity light="type:ambient; intensity:.75"></a-entity>
-  <a-entity light="type:directional; intensity:.8" position="1 3 2"></a-entity>
-  <a-marker id="mk" type="pattern" url="patt.hiro" smooth="true" smoothCount="8" smoothTolerance=".01" smoothThreshold="3">
-    <a-entity id="flag" saudi-flag scale=".45 .45 .45"></a-entity>
-  </a-marker>
-  <a-entity camera></a-entity>
+<a-scene mindar-image="imageTargetSrc: target.mind; uiScanning: no; uiLoading: no; uiError: no; filterMinCF: 0.0001; filterBeta: 0.001"
+  color-space="sRGB" renderer="colorManagement: true; antialias: true; alpha: true"
+  vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+  <a-entity light="type: ambient; intensity: 1.5"></a-entity>
+  <a-entity light="type: directional; intensity: 1.7" position="1 2 3"></a-entity>
+  <a-camera position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera>
+  <a-entity id="target" mindar-image-target="targetIndex: 0">
+    <a-entity rotation="90 0 0" position="0 -.12 0" scale=".34 .34 .34">
+      <a-entity id="flag" saudi-flag position=".05 0 0"></a-entity>
+    </a-entity>
+  </a-entity>
 </a-scene>
 
 <script>
 {
   const hint = document.getElementById('hint'), load = document.getElementById('load');
-  const mk = document.getElementById('mk'), flag = document.getElementById('flag');
-  let lostTimer;
-  mk.addEventListener('markerFound', () => { clearTimeout(lostTimer); if (!hint.classList.contains('off')) flag.emit('reveal'); hint.classList.add('off'); });
-  mk.addEventListener('markerLost', () => { lostTimer = setTimeout(() => hint.classList.remove('off'), 900); });
-  window.addEventListener('arjs-video-loaded', () => load.classList.add('off'));
-  window.addEventListener('camera-error', () => { load.querySelector('b').textContent = 'تعذّر تشغيل الكاميرا'; load.querySelector('span').textContent = 'افتحي الرابط من متصفح (كروم أو سفاري) واسمحي بالكاميرا. الرابط لازم يبدأ بـ https'; load.querySelector('.ring').remove(); });
-  setTimeout(() => { if (document.querySelector('video')) load.classList.add('off'); }, 6000);
+  const tg = document.getElementById('target'), flag = document.getElementById('flag');
+  const scene = document.querySelector('a-scene');
+  let lostTimer, seen = false;
+  tg.addEventListener('targetFound', () => { clearTimeout(lostTimer); if (!seen) flag.emit('reveal'); seen = true; hint.classList.add('off'); });
+  tg.addEventListener('targetLost', () => { lostTimer = setTimeout(() => { seen = false; hint.classList.remove('off'); }, 900); });
+  scene.addEventListener('arReady', () => { load.classList.add('off'); hint.classList.remove('off'); });
+  scene.addEventListener('arError', () => {
+    load.querySelector('.ring').remove();
+    load.querySelector('b').textContent = 'تعذّر تشغيل الكاميرا';
+    load.querySelector('span').textContent = 'افتحي الرابط من كروم أو سفاري واسمحي باستخدام الكاميرا من إعدادات المتصفح';
+  });
   document.getElementById('fs').onclick = async () => {
     try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (e) {}
   };

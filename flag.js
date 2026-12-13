@@ -86,7 +86,7 @@ window.MESSAGE = `السلام عليكم أستاذة،
       const fc = document.createElement('canvas'); fc.width = 1536; fc.height = 1024; drawFlag(fc);
       const front = new THREE.CanvasTexture(fc);
       const back = new THREE.CanvasTexture(fc); back.wrapS = THREE.RepeatWrapping; back.repeat.x = -1;
-      [front, back].forEach(t => { t.anisotropy = 8; });
+      [front, back].forEach(t => { t.anisotropy = 8; if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; });
       this.W = 1.5; this.H = 1;
       const geo = new THREE.PlaneGeometry(this.W, this.H, 48, 24);
       this.geo = geo; this.base = geo.attributes.position.array.slice();
@@ -99,7 +99,7 @@ window.MESSAGE = `السلام عليكم أستاذة،
       // لوحة الرسالة
       const mc = document.createElement('canvas');
       const ratio = drawMessage(mc);
-      const mt = new THREE.CanvasTexture(mc); mt.anisotropy = 8;
+      const mt = new THREE.CanvasTexture(mc); mt.anisotropy = 8; if ('colorSpace' in mt) mt.colorSpace = THREE.SRGBColorSpace;
       const PW = 2.1;
       this.panel = new THREE.Mesh(new THREE.PlaneGeometry(PW, PW * ratio), new THREE.MeshBasicMaterial({ map: mt, transparent: true }));
       this.panel.position.set(.1, .2 + PW * ratio / 2, .45);
