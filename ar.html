@@ -11,7 +11,7 @@ html{background:#000}
 html,body{height:100%;overflow:hidden;margin:0}
 body{background:transparent}
 a-scene{position:fixed!important;inset:0}
-#hint{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:18px;background:rgba(2,40,26,.9);border:1px solid rgba(201,165,74,.7);font-size:16px;font-weight:700;width:max-content;max-width:92vw;transition:opacity .4s}
+#hint{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:18px;background:rgba(2,40,26,.9);border:1px solid rgba(201,165,74,.7);font-size:16px;font-weight:700;width:max-content;max-width:92vw;transition:opacity .4s}
 #hint img{width:72px;border-radius:6px;flex:none}
 #hint.off{opacity:0;pointer-events:none}
 #hint small{display:block;font-weight:500;font-size:14px;opacity:.85}
@@ -78,5 +78,6 @@ setTimeout(function(){var l=document.getElementById('load');if(l&&!l.classList.c
   document.getElementById('hide').onclick = () => document.body.classList.toggle('clean');
 }
 </script>
+<script src="ticker.js"></script>
 </body>
 </html>
