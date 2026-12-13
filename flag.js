@@ -1,9 +1,6 @@
 // المشهد المشترك: سارية + علم يرفرف + لوحة الرسالة
 // لتغيير العبارة: عدّل النص بين علامتي ` في MESSAGE فقط
-window.MESSAGE = `السلام عليكم أستاذة،
-أعتذر إذا تكرر تواصلي، لكن أغلب عملائي من تليجرام، فأحرص أتابع الطلبات أول بأول.
-إذا كان الطلب ما زال قائماً، يسعدني أنفذ لك تصميم العلم مع العبارة كتجربة واقع معزز جاهزة للعرض على البروجكتر.
-وإذا قد حصلتي على احد يا أستاذة، ما فيه أي مشكلة يا أستاذة ولا يهمك`;
+window.MESSAGE = `تطبيق الواقع المعزز`;
 
 (function () {
   const THREE = AFRAME.THREE;
@@ -50,18 +47,18 @@ window.MESSAGE = `السلام عليكم أستاذة،
   }
 
   function drawMessage(c) {
-    const W = 2048, pad = 110, fs = 68, lh = fs * 1.75;
+    const W = 2048, pad = 90, fs = 150, lh = fs * 1.5;
     let x = c.getContext('2d');
-    x.font = `500 ${fs}px Tajawal, sans-serif`;
+    x.font = `700 ${fs}px Tajawal, sans-serif`;
     const lines = wrap(x, MESSAGE, W - pad * 2);
     c.width = W; c.height = Math.round(pad * 1.7 + lines.length * lh);
     x = c.getContext('2d');
     rr(x, 8, 8, W - 16, c.height - 16, 60);
     x.fillStyle = 'rgba(2,40,26,.96)'; x.fill();
     x.lineWidth = 6; x.strokeStyle = 'rgba(201,165,74,.9)'; x.stroke();
-    x.fillStyle = '#fff'; x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'middle';
-    x.font = `500 ${fs}px Tajawal, sans-serif`;
-    lines.forEach((l, i) => x.fillText(l, W - pad, pad * .85 + lh * (i + .5)));
+    x.fillStyle = '#fff'; x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `700 ${fs}px Tajawal, sans-serif`;
+    lines.forEach((l, i) => x.fillText(l, W / 2, pad * .85 + lh * (i + .5)));
     return c.height / c.width;
   }
 
@@ -100,7 +97,7 @@ window.MESSAGE = `السلام عليكم أستاذة،
       const mc = document.createElement('canvas');
       const ratio = drawMessage(mc);
       const mt = new THREE.CanvasTexture(mc); mt.anisotropy = 8; if ('colorSpace' in mt) mt.colorSpace = THREE.SRGBColorSpace;
-      const PW = 2.1;
+      const PW = 2.2;
       this.panel = new THREE.Mesh(new THREE.PlaneGeometry(PW, PW * ratio), new THREE.MeshBasicMaterial({ map: mt, transparent: true }));
       this.panel.position.set(.1, .2 + PW * ratio / 2, .45);
       this.panel.rotation.x = -.12;
@@ -108,7 +105,7 @@ window.MESSAGE = `السلام عليكم أستاذة،
       this.mc = mc; this.mt = mt; this.PW = PW;
 
       // إعادة الرسم بعد تحميل الخطوط
-      Promise.all([document.fonts.load('700 100px Amiri'), document.fonts.load('500 60px Tajawal')]).then(() => {
+      Promise.all([document.fonts.load('700 100px Amiri'), document.fonts.load('700 60px Tajawal')]).then(() => {
         drawFlag(fc); front.needsUpdate = back.needsUpdate = true;
         const r = drawMessage(mc); mt.needsUpdate = true;
         this.panel.geometry.dispose();
@@ -126,7 +123,7 @@ window.MESSAGE = `السلام عليكم أستاذة،
       const p = this.geo.attributes.position, b = this.base, W = this.W;
       for (let i = 0; i < p.count; i++) {
         const bx = b[i * 3], by = b[i * 3 + 1], u = (bx + W / 2) / W;
-        const z = u * (.11 * Math.sin(bx * 4.2 - t * 3.4) + .035 * Math.sin(by * 5 + bx * 2.6 - t * 2.3));
+        const z = u * (.17 * Math.sin(bx * 4.2 - t * 4.2) + .05 * Math.sin(by * 5 + bx * 2.6 - t * 2.9));
         p.setXYZ(i, bx, by - u * u * .04, z);
       }
       p.needsUpdate = true; this.geo.computeVertexNormals();
