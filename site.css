@@ -1,0 +1,11 @@
+:root{--g:#006c35;--deep:#02281a;--gold:#c9a54a;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;background:var(--deep)}
+a{color:inherit}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;backdrop-filter:blur(6px)}
+.btn.main{background:#fff;color:var(--g);border-color:#fff}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bar{position:fixed;top:max(12px,env(safe-area-inset-top));inset-inline:12px;display:flex;gap:8px;flex-wrap:wrap;z-index:20;transition:opacity .3s}
+body.clean .bar{opacity:0}
+body.clean .bar:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

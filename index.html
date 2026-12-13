@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>علم السعودية – واقع معزز</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@500;700&display=swap">
+<style>
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#0d6a3c 0%,#02281a 75%) fixed}
+main{max-width:980px;margin:auto;padding:clamp(28px,6vw,64px) 18px 40px}
+h1{font-family:Amiri,serif;font-size:clamp(36px,6vw,56px);line-height:1.15;margin:0 0 10px}
+.lead{font-size:18px;opacity:.9;margin:0 0 30px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);text-decoration:none;transition:transform .2s,background .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.12);outline:none}
+.card b{font-size:22px}
+.card span{opacity:.85}
+.card.main{background:#fff;color:var(--g)}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(201,165,74,.2)}
+.card.main .ic{background:#e7f2ec}
+h2{font-size:24px;margin:44px 0 14px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.2)}
+ol li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#02281a;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <h1>علم المملكة بالواقع المعزز</h1>
+  <p class="lead">وجّهي الكاميرا على العلامة المطبوعة، فيظهر العلم يرفرف على ساريته ومعه العبارة. ولو وصلتي الجهاز بالبروجكتر، تشوفه الطالبات كلهن على الجدار.</p>
+
+  <div class="cards">
+    <a class="card main" href="ar.html">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <b>تشغيل الواقع المعزز</b><span>يفتح الكاميرا ويظهر العلم فوق العلامة</span>
+    </a>
+    <a class="card" href="show.html">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+      <b>وضع البروجكتر</b><span>العلم والعبارة بملء الشاشة بدون كاميرا</span>
+    </a>
+    <a class="card" href="marker.html">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></div>
+      <b>طباعة العلامة</b><span>ورقة A4 بالأبيض والأسود</span>
+    </a>
+  </div>
+
+  <h2>طريقة العرض على البروجكتر</h2>
+  <ol>
+    <li>اطبعي العلامة وحطيها على الطاولة أو امسكيها بيدك.</li>
+    <li>وصّلي اللابتوب (بكاميرته) أو الجوال بالبروجكتر.</li>
+    <li>اضغطي «تشغيل الواقع المعزز» واسمحي للمتصفح بالكاميرا.</li>
+    <li>وجّهي الكاميرا على العلامة، يطلع العلم والعبارة، واضغطي «ملء الشاشة».</li>
+  </ol>
+</main>
+</body>
+</html>
