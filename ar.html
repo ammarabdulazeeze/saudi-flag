@@ -23,8 +23,15 @@ a-scene{position:fixed!important;inset:0}
 .mindar-ui-overlay{display:none!important}
 .a-enter-vr,.a-enter-ar,.a-enter-vr-button,.a-enter-ar-button,.a-orientation-modal{display:none!important}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<script>
+window.__errs=[];
+function __show(m){var l=document.getElementById('load');if(!l)return;l.classList.remove('off');var r=l.querySelector('.ring');if(r)r.remove();l.querySelector('b').textContent='صار خطأ';l.querySelector('span').textContent=m;}
+window.addEventListener('error',function(e){if(!e.message)return;__show((e.message||'')+' '+(e.filename||'').split('/').pop());},true);
+window.addEventListener('unhandledrejection',function(e){__show(String(e.reason&&e.reason.message||e.reason));});
+setTimeout(function(){var l=document.getElementById('load');if(l&&!l.classList.contains('off'))__show('الكاميرا ما اشتغلت بعد 20 ثانية. تأكدي إن المتصفح مسموح له بالكاميرا من الإعدادات.');},20000);
+</script>
+<script src="aframe.min.js"></script>
+<script src="mindar.js"></script>
 <script src="flag.js"></script>
 </head>
 <body>
