@@ -15,8 +15,8 @@ img{width:min(25cm,94vw);display:block;margin:10px auto 18px;border-radius:6px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn{background:var(--g);border-color:var(--g)}
 .btn.alt{background:#fff;color:var(--g)}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.row,p{display:none}main{padding:0}img{width:26cm;margin-top:1cm;border-radius:0}}
-@page{size:A4 landscape;margin:1cm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.row,p,h1{display:none!important}main{padding:0;max-width:none}img{width:100%!important;max-width:19cm;height:auto;margin:3cm auto 0!important;border-radius:0;break-inside:avoid}}
+@page{size:A4;margin:1cm}
 </style>
 </head>
 <body>
@@ -25,7 +25,8 @@ img{width:min(25cm,94vw);display:block;margin:10px auto 18px;border-radius:6px}
   <p>اطبعيها ملوّنة على ورقة A4 بالعرض، وحطيها على الطاولة قدام الكاميرا.</p>
   <img src="card.png" alt="بطاقة الواقع المعزز">
   <div class="row">
-    <button class="btn" type="button" onclick="print()">طباعة</button>
+    <a class="btn" href="card.pdf" download>تحميل PDF للطباعة</a>
+    <button class="btn alt" type="button" onclick="print()">طباعة</button>
     <a class="btn alt" href="index.html">الرئيسية</a>
   </div>
 </main>
